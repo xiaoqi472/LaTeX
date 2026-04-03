@@ -1,0 +1,23 @@
+{
+  "skill_name": "latex",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "我的 LaTeX 文件编译报错了，log 里有这一行：`Critical Package xeCJK Error: The xeCJK package requires XeTeX to function.` 以及大量 `LaTeX Error: Unicode character 中 (U+4E2D)` 错误。请告诉我怎么修复。",
+      "expected_output": "应识别出编译器错误（用了 pdfLaTeX 却加载了 xeCJK），给出两种修复方案：1) 在文件顶部加 `% !TEX program = xelatex` 魔法注释；2) 换用 CJKutf8 包。推荐方案1（XeLaTeX）。",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "我想从零写一个中文技术文档，用 LaTeX，需要有目录、代码块（显示 shell 命令）、和一个多列表格。帮我生成一个完整可编译的模板。",
+      "expected_output": "生成完整 .tex 文件，包含：% !TEX program = xelatex、xeCJK、listings、booktabs/longtable 或 tabular、\\tableofcontents、\\section、\\begin{lstlisting}、表格示例。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "VSCode 里 LaTeX Workshop 每次都用 pdflatex 编译，但我的文档用了 xeCJK 所以一直报错。不想改全局设置，只想让这个文件用 xelatex。怎么做？",
+      "expected_output": "给出在文件第一行加 `% !TEX program = xelatex` 的方法，说明 LaTeX Workshop 会读取此魔法注释并覆盖默认编译器。",
+      "files": []
+    }
+  ]
+}
